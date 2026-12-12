@@ -1,0 +1,89 @@
+from ollama import chat
+import robot
+
+MODEL = "qwen3:4b"      # <-- must match the name shown by "ollama list"
+MAX_STEPS = 10          # safety limit: the loop can never run forever
+
+
+# ----- The tools the model is allowed to use -----
+# The text in triple quotes tells the model what each tool does.
+
+def get_distance() -> float:
+    """Read the distance sensor. Returns the distance to the nearest obstacle in front of the robot, in centimetres."""
+    return robot.get_distance()
+
+def move_forward(speed: float, duration: float) -> str:
+    """Move the robot forward. speed is a number from 0.1 to 1.0. duration is in seconds, from 0.1 to 2."""
+    if not (0 < speed <= 1.0):
+        return "ERROR: speed must be between 0.1 and 1.0. Nothing was done."
+    if not (0 < duration <= 2.0):
+        return "ERROR: duration must be between 0.1 and 2 seconds. Nothing was done."
+    return robot.move_forward(speed, duration)
+
+def turn_left(angle: float) -> str:
+    """Turn the robot left. angle is in degrees, from 1 to 180."""
+    if not (0 < angle <= 180):
+        return "ERROR: angle must be between 1 and 180. Nothing was done."
+    return robot.turn_left(angle)
+
+def stop() -> str:
+    """Stop the robot immediately."""
+    return robot.stop()
+
+
+TOOLS = {
+    "get_distance": get_distance,
+    "move_forward": move_forward,
+    "turn_left": turn_left,
+    "stop": stop,
+}
+
+SYSTEM_PROMPT = (
+    "You control a small simulated robot. "
+    "Always check get_distance before moving. "
+    "Move in short steps. If the distance is below 30 cm, call stop. "
+    "When the task is finished, reply with a short summary."
+)
+
+
+# ----- The loop -----
+
+def run(task):
+    messages = [
+        {"role": "system", "content": SYSTEM_PROMPT},
+        {"role": "user", "content": task},
+    ]
+
+    for step in range(1, MAX_STEPS + 1):
+        print(f"\n--- Step {step}: asking the model ---")
+        response = chat(MODEL, messages=messages, tools=list(TOOLS.values()) , think= False)
+        messages.append(response.message)
+
+        # No tool requested -> the model is finished talking
+        if not response.message.tool_calls:
+            print("\nRobot says:", response.message.content)
+            return
+
+        # The model asked to use one or more tools
+        for call in response.message.tool_calls:
+            name = call.function.name
+            args = call.function.arguments
+            print(f"Model wants to use: {name}({args})")
+
+            if name in TOOLS:
+                try:
+                    result = TOOLS[name](**args)
+                except Exception as error:
+                    result = f"ERROR: {error}"
+            else:
+                result = f"ERROR: there is no tool called {name}"
+
+            messages.append({"role": "tool", "tool_name": name, "content": str(result)})
+
+    print("\nStopped: reached the step limit.")
+    robot.stop()
+
+
+if __name__ == "__main__":
+    task = input("Type a task for the robot: ")
+    run(task)
