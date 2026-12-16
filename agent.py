@@ -53,7 +53,7 @@ SYSTEM_PROMPT = (
     "You control a small simulated robot. "
     "Always check get_distance before moving. "
     "Move in short steps. If the distance is below 30 cm, call stop. "
-    "When the task is finished, reply with a short summary."
+    "When the task is finished, reply in one short sentence."
 )
 
 
@@ -67,7 +67,7 @@ def run(task):
 
     for step in range(1, MAX_STEPS + 1):
         print(f"\n--- Step {step}: asking the model ---")
-        response = chat(MODEL, messages=messages, tools=list(TOOLS.values()) , think= False)
+        response = robot.wait_for(chat, MODEL, messages=messages, tools=list(TOOLS.values()), think=False)
         messages.append(response.message)
 
         # No tool requested -> the model is finished talking
@@ -96,8 +96,13 @@ def run(task):
 
 
 if __name__ == "__main__":
-    task = input("Type a task for the robot: ")
     try:
-        run(task)
+        while True:
+            task = robot.wait_for(input, "Type a task for the robot (or q to quit): ")
+            if task.strip().lower() == "q":
+                break
+            if task.strip():
+                run(task)
+                print("Position:", robot.position())
     finally:
         robot.stop()
