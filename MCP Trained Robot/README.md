@@ -93,12 +93,12 @@ python mcp_latency_benchmark.py --mode mcp-server
 After running Option A or B, the script outputs:
 - `latency_results.csv` — Per-trial breakdown containing:
   `model`, `trial`, `encoding`, `perception_encoding_ms`, `model_inference_ms`, `execution_dispatch_ms`, `total_ms`, `position_drift_m`.
-- `perception_execution_misalignment.png` — Two-panel visualization:
+- `results_photo.png` — Two-panel visualization:
   1. **End-to-End Latency Breakdown (log scale)** vs. the **50 Hz (20 ms)** control budget.
   2. **Physical Execution Drift (meters)** during the inference stall window.
 
 ### Sample Visualization
-![Perception–Execution Misalignment](results photo.png)
+![Perception–Execution Misalignment](results_photo.png)
 
 ### Key Baseline References
 | Model / Architecture | Encoding | Mean Inference Latency | Notes |
