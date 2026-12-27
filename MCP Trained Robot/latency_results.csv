@@ -1,0 +1,21 @@
+model,trial,encoding,perception_encoding_ms,model_inference_ms,execution_dispatch_ms,total_ms,position_drift_m
+OpenVLA (Baseline),1,raw_grid,0.101,172.33,8.534,180.964,0.1086
+OpenVLA (Baseline),2,raw_grid,0.094,175.078,8.523,183.695,0.1102
+OpenVLA (Baseline),3,raw_grid,0.078,180.249,8.512,188.839,0.1133
+OpenVLA (Baseline),4,raw_grid,0.074,166.19,8.51,174.773,0.1049
+OpenVLA (Baseline),5,raw_grid,0.074,169.923,8.509,178.506,0.1071
+RoboNeuron + SGLang,1,sax,0.086,74.297,8.513,82.896,0.0497
+RoboNeuron + SGLang,2,sax,0.074,72.908,8.51,81.491,0.0489
+RoboNeuron + SGLang,3,sax,0.073,76.615,8.509,85.197,0.0511
+RoboNeuron + SGLang,4,sax,0.083,76.035,8.51,84.627,0.0508
+RoboNeuron + SGLang,5,sax,0.075,77.584,8.512,86.171,0.0517
+RoboNeuron + SGLang + P50,1,sax,0.067,69.387,8.51,77.964,0.0468
+RoboNeuron + SGLang + P50,2,sax,0.073,71.535,8.51,80.118,0.0481
+RoboNeuron + SGLang + P50,3,sax,0.074,67.325,8.509,75.907,0.0455
+RoboNeuron + SGLang + P50,4,sax,0.072,70.241,8.508,78.821,0.0473
+RoboNeuron + SGLang + P50,5,sax,0.072,70.855,8.509,79.435,0.0477
+Cloud LLM (MCP + ROS2)*,1,raw_grid,0.077,2359.118,45.01,2404.205,1.4425
+Cloud LLM (MCP + ROS2)*,2,raw_grid,0.072,2338.507,45.008,2383.587,1.4302
+Cloud LLM (MCP + ROS2)*,3,raw_grid,0.072,2474.893,45.009,2519.974,1.512
+Cloud LLM (MCP + ROS2)*,4,raw_grid,0.072,2480.204,45.008,2525.285,1.5152
+Cloud LLM (MCP + ROS2)*,5,raw_grid,0.072,2353.459,45.011,2398.542,1.4391
