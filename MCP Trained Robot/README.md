@@ -98,7 +98,7 @@ After running Option A or B, the script outputs:
   2. **Physical Execution Drift (meters)** during the inference stall window.
 
 ### Sample Visualization
-![Perception–Execution Misalignment](results/perception_execution_misalignment.png)
+![Perception–Execution Misalignment](results/results photo.png)
 
 ### Key Baseline References
 | Model / Architecture | Encoding | Mean Inference Latency | Notes |
