@@ -98,7 +98,7 @@ After running Option A or B, the script outputs:
   2. **Physical Execution Drift (meters)** during the inference stall window.
 
 ### Sample Visualization
-![Final_Result_Image](<results photo.png>)
+![Result_Image](<results_photo.png>)
 
 ### Key Baseline References
 | Model / Architecture | Encoding | Mean Inference Latency | Notes |
